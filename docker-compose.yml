@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sentinelai-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sentinelai_db
+      POSTGRES_USER: ${SENTINEL_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${SENTINEL_DB_PASS:-sentinel_dev_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SENTINEL_DB_USER:-postgres} -d sentinelai_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  sentinelai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelai-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      SENTINEL_STREAM_URL: ${SENTINEL_STREAM_URL:-http://192.168.4.1/stream}
+      SENTINEL_DEMO_MODE: ${SENTINEL_DEMO_MODE:-true}
+      SENTINEL_DB_URL: jdbc:postgresql://db:5432/sentinelai_db
+      SENTINEL_DB_USER: ${SENTINEL_DB_USER:-postgres}
+      SENTINEL_DB_PASS: ${SENTINEL_DB_PASS:-sentinel_dev_pass}
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

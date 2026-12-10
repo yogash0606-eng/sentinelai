@@ -1,0 +1,16 @@
+# Compiled Java & build outputs
+bin/
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Local secrets & environment
+.env
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+*.swp

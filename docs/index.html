@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentinelAI | Smart Bank Surveillance &amp; Theft Detection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">S</div>
+        <div>
+          <h1>SentinelAI</h1>
+          <p class="subtitle">Smart Bank Surveillance &amp; Theft Detection</p>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <span class="pill pill-blue" id="peoplePill">People: 0</span>
+        <span class="pill pill-muted" id="fpsPill">FPS: --</span>
+        <span class="pill pill-red" id="statusPill">&#9679; SIMULATED</span>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="mode-switch" role="group" aria-label="Data source mode">
+        <button id="modeSimBtn" class="btn btn-active" type="button">Browser Demo</button>
+        <button id="modeApiBtn" class="btn" type="button">Docker Backend</button>
+      </div>
+
+      <div class="backend-config">
+        <label for="backendUrl">Backend URL</label>
+        <input id="backendUrl" type="url" placeholder="http://localhost:8080" />
+        <button id="connectBtn" class="btn btn-accent" type="button">Connect</button>
+      </div>
+
+      <div class="scenario-controls" aria-label="Simulation controls">
+        <button class="btn scenario-btn" data-scenario="patrol" type="button">Patrol</button>
+        <button class="btn scenario-btn" data-scenario="person" type="button">Lobby Person</button>
+        <button class="btn scenario-btn btn-danger" data-scenario="zone" type="button">Zone Breach</button>
+        <button class="btn scenario-btn" data-scenario="clear" type="button">Clear</button>
+        <button class="btn scenario-btn" data-scenario="reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel video-panel">
+        <div class="panel-header">
+          <span>SURVEILLANCE FEED</span>
+          <span class="hint" id="feedHint">Click or drag inside the feed in Browser Demo mode to move subject</span>
+        </div>
+        <div class="viewport">
+          <canvas id="simCanvas" width="760" height="440"></canvas>
+          <img id="liveStreamImg" alt="Live SentinelAI MJPEG stream" hidden />
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel risk-panel">
+          <div class="panel-header">
+            <span>RISK SCORE</span>
+            <span class="badge" id="zoneBadge">ZONE CLEAR</span>
+          </div>
+          <div class="risk-readout">
+            <div id="riskValue" class="risk-value">0%</div>
+            <div id="riskLevel" class="risk-level">LOW</div>
+            <div class="progress-track">
+              <div id="riskBar" class="progress-fill"></div>
+            </div>
+            <div class="flags-row">
+              <span class="flag" id="loiterFlag">Loitering: No</span>
+              <span class="flag" id="sourceFlag">Source: Browser</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-header">
+            <span>INCIDENT LOG</span>
+            <span class="hint" id="incidentCount">0 events</span>
+          </div>
+          <div id="incidentLog" class="incident-log" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>SentinelAI &middot; Java 25 + OpenCV + PostgreSQL + Docker + GitHub Pages</span>
+      <a href="https://github.com/yogash0606-eng/sentinelai" target="_blank" rel="noopener noreferrer">
+        GitHub Repository
+      </a>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
